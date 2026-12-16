@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.58);
+    --glass-bg-elevated: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --glass-border-subtle: rgba(15, 23, 42, 0.08);
+    --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  }
+
+  .dark {
+    --glass-bg: rgba(22, 25, 34, 0.56);
+    --glass-bg-elevated: rgba(30, 34, 46, 0.68);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-border-subtle: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 16px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+  }
+}
+
+/* Ambient Liquid Glass Mesh Canvas */
+.liquid-canvas {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.12), transparent 45%),
+    linear-gradient(135deg, #eef2f9 0%, #e4ebf5 50%, #edf1f8 100%);
+}
+
+.dark .liquid-canvas {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.14), transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(139, 92, 246, 0.14), transparent 44%),
+    radial-gradient(circle at 55% 88%, rgba(20, 184, 166, 0.1), transparent 45%),
+    linear-gradient(145deg, #07090e 0%, #0b0f17 50%, #090c12 100%);
+}
+
+/* Liquid Glass Surfaces */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-bubble-user {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(241, 245, 249, 0.62));
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-bubble-user {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.liquid-orb {
+  background: radial-gradient(circle at 30% 25%, #e0f2fe 0%, #38bdf8 32%, #818cf8 68%, #c084fc 100%);
+  box-shadow:
+    0 0 30px rgba(56, 189, 248, 0.35),
+    0 0 60px rgba(139, 92, 246, 0.22),
+    inset 0 2px 6px rgba(255, 255, 255, 0.85);
+}
+
+/* Custom thin glass scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
